@@ -1,0 +1,14 @@
+{
+  "name": "sinking-star-replays",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive area map and step-by-step puzzle replays for Order of the Sinking Star",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build-page.mjs",
+    "test": "node --test test/*.test.mjs",
+    "serve": "npx --yes serve docs"
+  },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
