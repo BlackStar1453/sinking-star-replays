@@ -1,39 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Order of the Sinking Star puzzle map and step-by-step replays</title>
-<meta name="description" content="Open-source interactive map of every Order of the Sinking Star area, with move-by-move replays of 102 puzzles, built from the public-domain joric/ootss data.">
+<title>Order of the Sinking Star interactive map and step-by-step replays</title>
+<meta name="description" content="Open-source interactive map of every Order of the Sinking Star room, and move-by-move replays of 102 puzzles, built from the public-domain joric/ootss data.">
 <link rel="canonical" href="https://blackstar1453.github.io/sinking-star-replays/">
+<link rel="stylesheet" href="site-map/site.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Order of the Sinking Star: puzzle map &amp; step-by-step replays</h1>
-  <p>Click an area on the map to see where its puzzle rooms are. Areas drawn in gold have move-by-move replays: pick a puzzle number and step through the solution. Full written solutions for every area are on <a href="https://sinkingstarwalkthrough.com/">Sinking Star Walkthrough</a>.</p>
-</header>
-<main>
-  <div class="grid">
-    <section class="card" id="map">
-      <div id="layers"><button type="button" data-layer="surface">Overworld</button><button type="button" data-layer="high">Antipode High</button><button type="button" data-layer="low">Antipode Low</button></div>
-      <svg role="group" aria-label="Area map"></svg>
-      <p class="legend-key"><i style="background:var(--mark)"></i>has replays<i style="background:var(--link)"></i>has a written guide<i style="background:var(--ink-2)"></i>other<i style="background:#e6b422;border-radius:2px"></i>Gold Room</p>
-    </section>
-    <aside>
-      <section class="card" id="area"></section>
-      <section class="card" style="margin-top:1rem"><b>Areas with replays</b><div id="quick"></div></section>
-    </aside>
+{{MAP}}
+<section class="rp" id="replays">
+  <div class="rp-in">
+    <h2>Step-by-step replays</h2>
+    <p class="rp-lead">Pick an area and a puzzle number, then step through the solution one move at a time (Next, the arrow keys, or tap the board). Full written solutions with video timestamps are on <a href="https://sinkingstarwalkthrough.com/">Sinking Star Walkthrough</a>.</p>
+    <div id="quick"></div>
+    <div id="nums" class="nums"></div>
+    <div id="player" hidden>
+      <div class="head"><h3 id="player-title"></h3><a id="player-link" href="https://sinkingstarwalkthrough.com/">Read this puzzle's written solution →</a></div>
+      <div id="player-slot"></div>
+    </div>
   </div>
-  <section class="card" id="player" hidden>
-    <div class="head"><h2 id="player-title"></h2><a id="player-link" href="https://sinkingstarwalkthrough.com/">Read this puzzle's written solution →</a></div>
-    <div id="player-slot"></div>
-  </section>
-</main>
-<footer>
-  <p>Map positions, area names and solutions come from <a href="https://github.com/joric/ootss">joric/ootss</a> (Unlicense). Replays are schematic redraws, not game art. Order of the Sinking Star is © Thekla, Inc.; this project is not affiliated with Thekla or Arc Games.</p>
+</section>
+<footer class="rp-foot">
+  <p>Map, room positions, area names and solutions come from <a href="https://github.com/joric/ootss">joric/ootss</a> (Unlicense). The overworld pictures are loaded from sinkingstarwalkthrough.com and are © Thekla, Inc.; they are not part of this repository. Replays are schematic redraws. Not affiliated with Thekla or Arc Games.</p>
   <p>Source: <a href="https://github.com/BlackStar1453/sinking-star-replays">github.com/BlackStar1453/sinking-star-replays</a> · Made by the Indie Walkthrough crew, who also write <a href="https://sinkingstarwalkthrough.com/">sinkingstarwalkthrough.com</a>.</p>
 </footer>
+<script type="module" src="site-map/{{ENTRY}}"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

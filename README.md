@@ -4,7 +4,7 @@ An interactive overworld map of every area in *Order of the Sinking Star* (Thekl
 
 **Live demo:** https://blackstar1453.github.io/sinking-star-replays/
 
-- **Area map.** Every puzzle room of the Overworld, Antipode High and Antipode Low, placed at its in-game tile position and grouped by its official area name, plus the six Gold Rooms. Click an area to see how many rooms it has and open its written guide.
+- **Interactive map.** The overworld map from sinkingstarwalkthrough.com's home page: all three layers (Overworld, Antipode High, Antipode Low), hover an area to see its name and room count, zoom in, and every room links to its solution. Search by area name and puzzle number.
 - **Replay player.** For Heroes of Hauling, Heroes 2: Monsters, Heroes 3: Bard, Druid, Heroes and Water and The Mirror Isles: a schematic board, a legend of the pieces, and one step at a time ("Push the boulder right 2 tiles", "Use the mirror: swap with your ghost"). Arrow keys, tap or swipe to step.
 
 Full written solutions for every area, in 11 languages, are on **[Sinking Star Walkthrough](https://sinkingstarwalkthrough.com/)**, which this player was built for.
@@ -13,13 +13,15 @@ Full written solutions for every area, in 11 languages, are on **[Sinking Star W
 
 | Part | What it does |
 |---|---|
+| `scripts/import-site-map.py` | Copies the map (markup, CSS, script, room data) from a build of the site into `src/site-map/`, makes its links absolute and strips ads. The overworld pictures are not copied: the page loads them from sinkingstarwalkthrough.com. |
 | `scripts/world-map-extract.py` | Reads `markers.json`, `wt.txt` and `Localization/en.json` from [joric/ootss](https://github.com/joric/ootss) and writes `data/world-map.json`: each area's rooms, its label position and its layer. |
 | `scripts/build-moves.mjs` | Runs each puzzle's solution through the ootss PuzzleScript engine in headless Chromium, captures the board after every move and writes `docs/moves/<guide>/<puzzle>.json`. `data/moves-sources.json` pins the ootss commit and maps puzzle numbers to ootss levels. |
 | `lib/moves.mjs` | Turns raw engine captures into compact frames, classifies each move (walk, push, pull, sink, swap, reflect, switch, lead, transform…) and merges them into readable steps. Shared by the build script, the browser and the tests. |
 | `src/player.ts` | The replay player: SVG pictograms for every piece, the board, the legend, the step list. |
-| `src/app.ts` | The standalone page: the area map and the area / puzzle picker. |
+| `src/app.ts` | The area / puzzle picker under the map. |
+| `scripts/build-page.mjs` | Assembles `docs/`: the map, the replay section, the bundled script. `IMG_BASE` sets where the overworld pictures load from. |
 
-Nothing from the game itself ships here: no screenshots, sprites or audio. The boards are redrawn from tile coordinates.
+No game art ships in this repository. The overworld pictures behind the map are © Thekla, Inc. and load from sinkingstarwalkthrough.com at view time; the replay boards are redrawn from tile coordinates.
 
 ## Run it
 

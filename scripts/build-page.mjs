@@ -1,11 +1,19 @@
-// Builds the GitHub Pages site in docs/: bundles src/app.ts, copies the page, the stylesheet and the data.
+// Builds the GitHub Pages site in docs/: the site's map (src/site-map/, see import-site-map.py) with the replay
+// player under it. IMG_BASE is where the overworld pictures load from; they are not part of this repository.
 import { build } from 'esbuild';
-import { copyFileSync, mkdirSync } from 'node:fs';
+import { cpSync, copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
 const root = new URL('..', import.meta.url).pathname;
+const IMG_BASE = process.env.IMG_BASE ?? 'https://sinkingstarwalkthrough.com';
+rmSync(`${root}docs/site-map`, { recursive: true, force: true });
 mkdirSync(`${root}docs/data`, { recursive: true });
 await build({ entryPoints: [`${root}src/app.ts`], bundle: true, format: 'esm', minify: true, target: 'es2022', outfile: `${root}docs/app.js` });
-copyFileSync(`${root}src/index.html`, `${root}docs/index.html`);
+cpSync(`${root}src/site-map`, `${root}docs/site-map`, { recursive: true });
+rmSync(`${root}docs/site-map/map.html`); rmSync(`${root}docs/site-map/entry.txt`);
+const map = readFileSync(`${root}src/site-map/map.html`, 'utf8').replaceAll('{{IMG_BASE}}', IMG_BASE);
+const entry = readFileSync(`${root}src/site-map/entry.txt`, 'utf8').trim();
+writeFileSync(`${root}docs/index.html`, readFileSync(`${root}src/index.html`, 'utf8').replace('{{MAP}}', map).replace('{{ENTRY}}', entry));
 copyFileSync(`${root}src/style.css`, `${root}docs/style.css`);
-for (const f of ['world-map.json', 'moves-sources.json', 'area-pages.json']) copyFileSync(`${root}data/${f}`, `${root}docs/data/${f}`);
-console.log('docs/ built');
+rmSync(`${root}docs/data`, { recursive: true, force: true }); mkdirSync(`${root}docs/data`);
+copyFileSync(`${root}data/moves-sources.json`, `${root}docs/data/moves-sources.json`);
+console.log(`docs/ built (pictures from ${IMG_BASE})`);

@@ -1,40 +1,14 @@
-/* Colours: the light "night" palette of sinkingstarwalkthrough.com. */
-:root {
-  --bg: #e9eef5; --surface: #f7f9fc; --surface-2: #dde5ef; --ink: #0c1a31; --ink-2: #4e5f77; --line: #c6d2e1;
-  --mark: #d9a52f; --mark-ink: #7f5f0e; --link: #17708f; --water: #b3cfe0; --danger: #c0392b; --shadow: rgb(12 26 49 / .12);
-  --z-north: #b5601f; --z-north-2: #c25a3a; --z-high: #7a3e6e; --z-high-t: #d7b2cf; --zone: #3f7a2c;
-  color-scheme: light; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink);
-}
-body { margin: 0; }
-a { color: var(--link); }
-header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 1rem; }
-header h1 { font-size: 1.6rem; margin: 1.2rem 0 .3rem; }
-header p { margin: 0 0 1rem; color: var(--ink-2); max-width: 70ch; }
-.grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 1rem; align-items: start; }
-@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; }
-#layers { display: flex; gap: .4rem; margin-bottom: .5rem; }
-#layers button, #quick button, .nums button { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: .25rem .75rem; cursor: pointer; }
-#layers button[aria-pressed="true"], .nums button[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-#map svg { width: 100%; height: auto; background: var(--water); border-radius: 10px; display: block; }
-#map .area circle { fill: var(--ink-2); opacity: .45; }
-#map .area.has-page circle { fill: var(--link); opacity: .7; }
-#map .area.has-replay circle { fill: var(--mark); opacity: 1; }
-#map .area.sel circle { fill: var(--danger); opacity: 1; }
-#map .area { cursor: pointer; outline: none; }
-#map .area text { font-size: 3px; fill: var(--ink); paint-order: stroke; stroke: var(--water); stroke-width: .8px; text-anchor: middle; pointer-events: none; }
-#map .area:hover text, #map .area:focus text, #map .area.sel text { font-weight: 700; }
-#map .gold rect { fill: #e6b422; } #map .gold text { font-size: 2.6px; text-anchor: middle; fill: var(--mark-ink); }
-.legend-key { font-size: .85rem; color: var(--ink-2); margin: .4rem 0 0; }
-.legend-key i { display: inline-block; width: .65rem; height: .65rem; border-radius: 50%; margin: 0 .25rem 0 .6rem; vertical-align: middle; }
-#area h2 { margin: .2rem 0; font-size: 1.25rem; } .meta { color: var(--ink-2); font-size: .9rem; margin: .3rem 0; }
-.nums { display: flex; flex-wrap: wrap; gap: .3rem; } .nums button { min-width: 2.4rem; padding: .2rem .5rem; }
-#quick { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .6rem; } #quick small { color: var(--ink-2); }
-#player { margin: 1rem 0; } #player .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
-#player .head h2 { margin: 0; font-size: 1.15rem; }
-#player-slot { height: min(760px, 88vh); }
-@media (max-width: 760px) { #player-slot { height: auto; } }
-footer { color: var(--ink-2); font-size: .85rem; padding-bottom: 2rem; }
+/* Replay section under the site's map. Colours come from the site's own stylesheet (site-map/site.css). */
+.rp { padding: 2rem 1rem; } .rp-in, .rp-foot { max-width: 1180px; margin: 0 auto; }
+.rp h2 { font-size: 1.6rem; margin: 0 0 .4rem; } .rp-lead { color: var(--ink-2); max-width: 70ch; margin: 0 0 1rem; }
+#quick, .nums { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .7rem; }
+#quick button, .nums button { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: .3rem .8rem; cursor: pointer; min-height: 2.2rem; }
+#quick button[aria-pressed="true"], .nums button[aria-current="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#quick small { opacity: .7; } .nums button { min-width: 2.6rem; padding: .2rem .5rem; }
+#player { margin-top: .6rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+#player .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: .6rem; } #player h3 { margin: 0; font-size: 1.15rem; }
+#player-slot { height: min(760px, 88vh); } @media (max-width: 760px) { #player-slot { height: auto; } }
+.rp-foot { color: var(--ink-2); font-size: .85rem; padding: 0 1rem 2rem; } .rp a, .rp-foot a { color: var(--link); }
 /* ---- Player (copied from the site) ---- */
 .mvp { outline: none; height: 100%; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); grid-template-rows: minmax(0, 1fr); gap: 1.2rem; font-size: 1rem;
   --mv-you: var(--mark); --mv-you-ink: color-mix(in srgb, var(--mark-ink) 70%, #000); --mv-ghost: var(--ink);
